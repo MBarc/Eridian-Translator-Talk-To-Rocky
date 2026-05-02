@@ -1,0 +1,195 @@
+:root {
+  --bg: #0b1021;
+  --bg-elevated: #131a36;
+  --bg-card: #1a234a;
+  --fg: #e6ecff;
+  --fg-dim: #9aa6cc;
+  --accent: #ffb86c;
+  --accent-2: #8be9fd;
+  --canon: #ffb86c;
+  --curated: #50fa7b;
+  --procedural: #bd93f9;
+  --border: #2a3566;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(ellipse at top, #1a234a 0%, var(--bg) 60%) fixed;
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+header, main, footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+header { padding-top: 3rem; }
+header h1 {
+  font-size: 2.4rem;
+  margin: 0 0 0.25rem;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+.tagline { color: var(--fg-dim); margin: 0; }
+
+.input-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--fg-dim);
+  font-size: 0.9rem;
+}
+
+textarea {
+  width: 100%;
+  background: #0b1021;
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75rem;
+  font-family: var(--mono);
+  font-size: 1rem;
+  resize: vertical;
+}
+
+textarea:focus { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+
+.controls {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+button {
+  background: var(--accent);
+  color: #1a1a1a;
+  border: none;
+  padding: 0.6rem 1.1rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.05s, opacity 0.15s;
+}
+button:hover:not(:disabled) { transform: translateY(-1px); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.secondary {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+
+#play-all-btn, #stop-btn {
+  background: var(--accent-2);
+}
+
+.output-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  min-height: 1px;
+}
+
+.word-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.word-card.canon       { border-left-color: var(--canon); }
+.word-card.curated     { border-left-color: var(--curated); }
+.word-card.procedural  { border-left-color: var(--procedural); }
+
+.word-card.playing {
+  box-shadow: 0 0 0 2px var(--accent-2), var(--shadow);
+  transform: translateY(-2px);
+}
+
+.word-english {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--fg);
+  word-break: break-word;
+}
+
+.word-source {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg-dim);
+}
+.word-source.canon { color: var(--canon); }
+.word-source.curated { color: var(--curated); }
+.word-source.procedural { color: var(--procedural); }
+
+.chord-text {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--fg-dim);
+  word-break: break-word;
+}
+
+.staff-container {
+  background: #f8f5ec;
+  border-radius: 4px;
+  padding: 4px;
+  overflow-x: auto;
+}
+.staff-container svg { display: block; }
+
+.word-card .play-btn {
+  background: transparent;
+  color: var(--accent-2);
+  border: 1px solid var(--accent-2);
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8rem;
+  align-self: flex-start;
+}
+
+.legend {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  color: var(--fg-dim);
+  font-size: 0.95rem;
+}
+.legend h2 { color: var(--fg); font-size: 1.1rem; margin: 0 0 0.5rem; }
+.legend code {
+  background: #0b1021;
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  font-family: var(--mono);
+}
+.legend ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+
+footer {
+  color: var(--fg-dim);
+  font-size: 0.85rem;
+  text-align: center;
+  padding-bottom: 2rem;
+}
+footer a { color: var(--accent-2); }

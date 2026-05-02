@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talk To Rocky — Eridian Translator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.3/build/cjs/vexflow.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Talk To Rocky</h1>
+    <p class="tagline">An English &rarr; Eridian translator, inspired by Andy Weir's <em>Project Hail Mary</em>.</p>
+  </header>
+
+  <main>
+    <section class="input-panel">
+      <label for="english-input">Type something to say to Rocky:</label>
+      <textarea id="english-input" rows="3" placeholder="Try: I love you  /  amaze amaze amaze  /  question, are you good"></textarea>
+      <div class="controls">
+        <button id="translate-btn" type="button">Translate</button>
+        <button id="play-all-btn" type="button" disabled>&#9654; Play All</button>
+        <button id="stop-btn" type="button" disabled>&#9632; Stop</button>
+      </div>
+    </section>
+
+    <section id="output" class="output-panel" aria-live="polite"></section>
+
+    <section class="legend">
+      <h2>How it works</h2>
+      <p>
+        Eridian is a chord-based language &mdash; every "word" is one or more polyphonic chords played at once.
+        The novel only specifies a handful of canonical mappings (<code>love &rarr; F major</code>, etc.); the rest are
+        either curated for Rocky's vocabulary or generated deterministically from the word so the same input
+        always produces the same chord. Triangle-wave oscillators evoke an ocarina/flute timbre.
+      </p>
+      <ul>
+        <li><strong>Canonical</strong> &mdash; chord taken directly from the book (e.g., <em>love</em>, <em>I love you</em>).</li>
+        <li><strong>Curated</strong> &mdash; thematically chosen for Rocky's in-book vocabulary.</li>
+        <li><strong>Procedural</strong> &mdash; deterministically derived from the English word.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Fan project. Eridian, Rocky, and <em>Project Hail Mary</em> belong to Andy Weir.
+      <a href="https://github.com/mbarc/eridian-translator-talk-to-rocky">Source on GitHub</a>.
+    </p>
+  </footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
